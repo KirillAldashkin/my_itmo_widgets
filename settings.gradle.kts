@@ -2,4 +2,4 @@ pluginManagement.repositories {
     google()
     mavenCentral()
 }
-include("android", "shared")
+include("android", "console", "shared")
