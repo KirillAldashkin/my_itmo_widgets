@@ -5,4 +5,8 @@
     <string name="password">Пароль</string>
     <string name="login">Войти</string>
     <string name="settings">Настройки</string>
+    <string name="endpoints_uri">URI с endpoint\'ами</string>
+    <string name="app_username">Имя приложения</string>
+    <string name="app_password">Пароль приложения</string>
+    <string name="edit_settings">Изменить настройки</string>
 </resources>

@@ -5,4 +5,8 @@
     <string name="password">Password</string>
     <string name="login">Login</string>
     <string name="settings">Settings</string>
+    <string name="endpoints_uri">Endpoints URI</string>
+    <string name="app_username">App username</string>
+    <string name="app_password">App password</string>
+    <string name="edit_settings">Edit settings</string>
 </resources>
