@@ -1,2 +1,39 @@
+import okhttp3.OkHttpClient
+import ru.nukleer.itmo.widgetapp.client.Client
+import ru.nukleer.itmo.widgetapp.client.Storage
+import ru.nukleer.itmo.widgetapp.oauth2.AccessTokenAbsolute
+import java.io.PrintStream
+import java.nio.charset.StandardCharsets
+import kotlin.time.Clock
+
 fun main() {
+    System.setOut(PrintStream(System.out, true, StandardCharsets.UTF_8))
+
+    print("Username: ")
+    val username = readln()
+    print("Password: ")
+    val password = readln()
+
+    val client = Client(
+        object : Storage {
+            override val endpoints: String = "https://endpoints.itmostudents.ru/?key=F2qH95epgNv3Lc1kghGpDnwBjovKoDP9IGyWt272SGk6GEZuMjH2aVE7gzcqKYkQ&v=4.14.0"
+            override val password: String = password
+            override val username: String = username
+            override val appPassword: String = "5R8pgeBTvhgT8JbOyjjTSR744LH975Z0"
+            override val appUsername: String = "is-app"
+            override var token: AccessTokenAbsolute? = null
+        },
+        OkHttpClient.Builder().addInterceptor {
+            val request = it.request().newBuilder()
+                .header("User-Agent", "my_itmo_widgets/0.0.0 (Console; https://github.com/KirillAldashkin/my_itmo_widgets)")
+                .build()
+            return@addInterceptor it.proceed(request)
+        }.build(),
+        Clock.System
+    )
+    val id = client.getId()
+
+    println(" Name: ${id.name}")
+    println("  ISU: ${id.isu}")
+    println("Email: ${id.email}")
 }

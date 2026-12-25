@@ -9,6 +9,7 @@ repositories {
 
 dependencies {
     implementation(project(":shared"))
+    implementation(libs.okhttp3)
 }
 
 application.mainClass = "MainKt"
