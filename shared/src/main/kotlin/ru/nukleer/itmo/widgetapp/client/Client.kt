@@ -34,7 +34,7 @@ class Client(
     private fun <T>makeRequest(request: Client.(AccessTokenAbsolute) -> Result<T, InvalidToken>): T {
         // try with old token
         val oldToken = synchronized(this) { storage.token }
-        if(oldToken?.expires_at?.let { it < clock.now() } == true) {
+        if(oldToken?.expires_at?.let { it > clock.now() } == true) {
             (this.request(oldToken) as? Result.Ok)?.let { return it.ok }
         }
 
@@ -58,7 +58,7 @@ class Client(
         val endpoints = endpoints()
 
         // try to refresh token
-        if(oldToken?.refresh_expires_at?.let { it < clock.now() } == true) {
+        if(oldToken?.refresh_expires_at?.let { it > clock.now() } == true) {
             val refresh = Request.Builder()
                 .url(endpoints.login)
                 .post(FormBody.Builder()

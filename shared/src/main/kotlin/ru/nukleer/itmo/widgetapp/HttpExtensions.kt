@@ -7,23 +7,13 @@ import okhttp3.Response
 import java.io.IOException
 
 sealed class HttpException : Exception {
-    val url: HttpUrl
+    constructor() : super()
+    constructor(cause: Throwable) : super(cause)
 
-    constructor(url: HttpUrl) : super() {
-        this.url = url
-    }
-
-    constructor(url: HttpUrl, cause: Throwable) : super(cause) {
-        this.url = url
-    }
-
-    class IO(url: HttpUrl, cause: IOException) : HttpException(url, cause) {
-        override val cause: IOException
-            get() = super.cause as IOException
-    }
-    class StatusCode(url: HttpUrl, val code: Int, val body: String) : HttpException(url)
-    class Header(url: HttpUrl, val key: String, val actual: String?) : HttpException(url)
-    class Body(url: HttpUrl, cause: Throwable, val body: String) : HttpException(url, cause)
+    data class IO(val url: HttpUrl, override val cause: Throwable) : HttpException(cause)
+    data class StatusCode(val url: HttpUrl, val code: Int, val body: String) : HttpException()
+    data class Header(val url: HttpUrl, val key: String, val actual: String?) : HttpException()
+    data class Body(val url: HttpUrl, override val cause: Throwable, val body: String) : HttpException(cause)
 }
 
 fun Call.send(): Response = try {

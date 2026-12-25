@@ -9,6 +9,8 @@ repositories {
 
 dependencies {
     implementation(project(":shared"))
+    implementation(libs.kotlin.serialization)
+    implementation(libs.okhttp3)
 }
 
 android {
@@ -18,9 +20,11 @@ android {
     defaultConfig {
         applicationId = "ru.nukleer.itmo.widgetapp"
         minSdk = 21
+        versionName = "0.0.0"
     }
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
