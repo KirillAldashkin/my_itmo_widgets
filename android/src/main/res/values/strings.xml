@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">my.itmo widgets</string>
+    <string name="username">Login or ISU number</string>
+    <string name="password">Password</string>
+    <string name="login">Login</string>
+    <string name="settings">Settings</string>
 </resources>

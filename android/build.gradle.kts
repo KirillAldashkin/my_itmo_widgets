@@ -19,4 +19,8 @@ android {
         applicationId = "ru.nukleer.itmo.widgetapp"
         minSdk = 21
     }
+
+    buildFeatures {
+        viewBinding = true
+    }
 }
