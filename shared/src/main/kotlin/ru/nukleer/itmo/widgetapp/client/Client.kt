@@ -11,6 +11,7 @@ import ru.nukleer.itmo.widgetapp.oauth2.InvalidToken
 import ru.nukleer.itmo.widgetapp.ensureOk
 import ru.nukleer.itmo.widgetapp.oauth2.AccessToken
 import ru.nukleer.itmo.widgetapp.send
+import kotlin.io.encoding.Base64
 import kotlin.time.Clock
 
 class Client(
@@ -21,6 +22,14 @@ class Client(
     private val json = Json { ignoreUnknownKeys = true }
 
     private var endpoints: Endpoints? = null
+
+    fun getId(): IdTokenPayload = makeRequest {
+        val id = it.id_token
+        val start = id.indexOf('.')
+        val end = id.indexOf('.', start + 1)
+        val decode = Base64.withPadding(Base64.PaddingOption.ABSENT).decode(id.subSequence(start + 1, end))
+        return@makeRequest Result.Ok(json.decodeFromString<IdTokenPayload>(String(decode)))
+    }
 
     private fun <T>makeRequest(request: Client.(AccessTokenAbsolute) -> Result<T, InvalidToken>): T {
         // try with old token

@@ -8,12 +8,14 @@ import kotlin.time.Instant
 @Serializable
 @Suppress("PropertyName")
 data class AccessTokenAbsolute(
+    val id_token: String,
     val access_token: String,
     val expires_at: Instant,
     val refresh_token: String,
     val refresh_expires_at: Instant,
 ) {
     constructor(token: AccessToken, now: Instant) : this(
+        token.id_token,
         token.access_token,
         expiry(now, token.expires_in),
         token.refresh_token,
