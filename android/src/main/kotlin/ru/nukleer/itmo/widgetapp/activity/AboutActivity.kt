@@ -21,6 +21,8 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
+import android.widget.LinearLayout
 import ru.nukleer.itmo.widgetapp.BuildConfig
 import ru.nukleer.itmo.widgetapp.R
 import ru.nukleer.itmo.widgetapp.databinding.AboutActivityBinding
@@ -33,12 +35,29 @@ class AboutActivity : Activity() {
         binding = AboutActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.aboutProgramSub.text = getString(R.string.about_program_sub, BuildConfig.VERSION_NAME)
+        binding.aboutProgram.text = getString(R.string.about_program_sub, BuildConfig.VERSION_NAME)
 
-        val openRepository = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/KirillAldashkin/my_itmo_widgets"))
-        val openLicense = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.gnu.org/licenses/gpl-3.0.txt"))
+        val openSource = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/KirillAldashkin/my_itmo_widgets"))
+        binding.openSource.setOnClickListener { startActivity(openSource) }
 
-        binding.openRepository.setOnClickListener { startActivity(openRepository) }
-        binding.openLicense.setOnClickListener { startActivity(openLicense) }
+        val openSourceQrcode = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/g0dkar/qrcode-kotlin"))
+        binding.openSourceQrcode.setOnClickListener { startActivity(openSourceQrcode) }
+
+        for(i in 0 until binding.licenseList.childCount) {
+            val child = binding.licenseList.getChildAt(i) as LinearLayout
+            child.getChildAt(0).setOnClickListener { updateSelection(i) }
+        }
+        updateSelection(0)
+    }
+
+    fun updateSelection(target: Int) {
+        for(i in 0 until binding.licenseList.childCount) {
+            val show = if (i == target) View.VISIBLE else View.GONE
+
+            val child = binding.licenseList.getChildAt(i) as LinearLayout
+            for(j in 1 until child.childCount) {
+                child.getChildAt(j).visibility = show
+            }
+        }
     }
 }

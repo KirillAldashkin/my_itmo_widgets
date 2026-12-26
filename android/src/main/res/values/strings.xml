@@ -12,7 +12,8 @@
     <string name="check_logged_in">Logged in\nName: %1$s\nISU: %2$d\nEmail: %3$s</string>
     <string name="about_program">About</string>
     <string name="about_program_sub">Version %1$s</string>
-    <string name="open_repository">Source code repository</string>
-    <string name="open_license">Distributed under GNU GPL-3</string>
+    <string name="open_source">Source code</string>
     <string name="qr_pass_widget">QR pass</string>
+    <string name="licenses">Licenses</string>
+    <string name="license_notice">Copyright © 2026 Kirill Aldashkin\n\nThis program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</string>
 </resources>
