@@ -3,4 +3,5 @@
                     android:updatePeriodMillis="1800000"
                     android:initialLayout="@layout/qr_pass_widget"
                     android:resizeMode="horizontal|vertical"
+                    android:previewImage="@drawable/qrpass_preview"
                     android:widgetCategory="home_screen" />
