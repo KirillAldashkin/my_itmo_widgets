@@ -14,4 +14,5 @@
     <string name="about_program_sub">Version %1$s</string>
     <string name="open_repository">Source code repository</string>
     <string name="open_license">Distributed under GNU GPL-3</string>
+    <string name="qr_pass_widget">QR pass</string>
 </resources>

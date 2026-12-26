@@ -16,5 +16,14 @@
         <activity android:name=".activity.AboutActivity"
                   android:label="@string/about_program">
         </activity>
+        <receiver android:name=".qrpass.QrPassWidget"
+                  android:exported="true"
+                  android:label="@string/qr_pass_widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                       android:resource="@xml/qr_pass_widget" />
+        </receiver>
     </application>
 </manifest>

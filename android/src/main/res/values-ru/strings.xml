@@ -14,4 +14,5 @@
     <string name="about_program_sub">Версия %1$s</string>
     <string name="open_repository">Репозиторий с исходным кодом</string>
     <string name="open_license">Распространяется под GNU GPL-3</string>
+    <string name="qr_pass_widget">QR пропуск</string>
 </resources>
