@@ -28,6 +28,7 @@ dependencies {
     implementation(project(":shared"))
     implementation(libs.kotlin.serialization)
     implementation(libs.okhttp3)
+    implementation(libs.qrcode)
 }
 
 android {

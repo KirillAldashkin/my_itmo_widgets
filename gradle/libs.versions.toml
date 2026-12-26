@@ -10,3 +10,4 @@ android-app = { id = "com.android.application", version.ref = "android" }
 [libraries]
 kotlin-serialization = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version = "1.13.0" }
 okhttp3 = { group = "com.squareup.okhttp3", name = "okhttp", version = "5.5.1" }
+qrcode = { group = "io.github.g0dkar", name = "qrcode-kotlin-android", version = "4.5.0" }

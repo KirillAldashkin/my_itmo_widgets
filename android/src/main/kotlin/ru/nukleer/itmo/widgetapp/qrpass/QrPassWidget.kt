@@ -17,13 +17,77 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 package ru.nukleer.itmo.widgetapp.qrpass
 
+import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.os.Build
+import android.util.Log
+import android.widget.RemoteViews
 import kotlinx.serialization.json.Json
+import qrcode.QRCode
+import qrcode.raw.ErrorCorrectionLevel
 import ru.nukleer.itmo.widgetapp.DataStorage
+import ru.nukleer.itmo.widgetapp.R
 import ru.nukleer.itmo.widgetapp.client.Client
 import ru.nukleer.itmo.widgetapp.newHttpClient
+import kotlin.concurrent.thread
 import kotlin.time.Clock
 
-class QrPassWidget: AppWidgetProvider()
+class QrPassWidget: AppWidgetProvider() {
+    private var client: Client? = null
+
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
+        val client = synchronized(this) {
+            var got = client
+            if(got == null) {
+                got = Client(DataStorage(Json {}, context), newHttpClient(), Clock.System)
+                client = got
+            }
+            got
+        }
+
+        thread {
+            Log.i(QrPassWidget::class.simpleName, "Updating widgets ${ids.contentToString()}")
+            val image = try {
+                qr(client.pass()).render().nativeImage() as Bitmap
+            } catch(_: Exception) {
+                null
+            }
+
+            val update = Intent(context, QrPassWidget::class.java).apply {
+                action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+                putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids)
+            }
+            val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            } else {
+                PendingIntent.FLAG_UPDATE_CURRENT
+            }
+
+            for(id in ids) {
+                val views = RemoteViews(context.packageName, R.layout.qr_pass_widget)
+
+                val pending = PendingIntent.getBroadcast(context, id, update, flags)
+                views.setOnClickPendingIntent(R.id.qr_pass_view, pending)
+
+                if(image != null) {
+                    views.setImageViewBitmap(R.id.qr_pass_view, image)
+                } else {
+                    views.setImageViewResource(R.id.qr_pass_view, R.drawable.sync_error)
+                }
+
+                manager.updateAppWidget(id, views)
+            }
+        }
+    }
+}
+
+private fun qr(data: String): QRCode = QRCode
+    .ofSquares()
+    .withInnerSpacing(0)
+    .withInformationDensity(0)
+    .withErrorCorrectionLevel(ErrorCorrectionLevel.LOW)
+    .build(data)
