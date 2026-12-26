@@ -38,11 +38,34 @@ android {
     defaultConfig {
         applicationId = "ru.nukleer.itmo.widgetapp"
         minSdk = 21
-        versionName = "0.0.0"
+        System.getenv("VERSION_CODE")?.let { versionCode = it.toInt() }
+        System.getenv("VERSION_NAME")?.let { versionName = it }
     }
 
     buildFeatures {
         viewBinding = true
         buildConfig = true
+    }
+
+    signingConfigs {
+        create("release") {
+            System.getenv("STORE_FILE")?.let {
+                storeFile = file(it)
+                storePassword = System.getenv("STORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            val config = signingConfigs.getByName("release")
+            if(config.storeFile != null) {
+                signingConfig = config
+            }
+            isMinifyEnabled = true
+            isShrinkResources = true
+        }
     }
 }

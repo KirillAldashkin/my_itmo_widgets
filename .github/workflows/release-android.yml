@@ -1,0 +1,27 @@
+name: Build Release Android
+on:
+  release:
+    types: [created]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Decode keystore
+        run: echo ${{ secrets.STORE_DATA }} | base64 -d > android/release.keystore
+      - name: Build app
+        env:
+          STORE_FILE: release.keystore
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          VERSION_NAME: ${{ github.event.release.tag_name }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: gradle android:assembleRelease
+      - name: Upload release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload ${{ github.event.release.tag_name }} android/build/outputs/apk/release/android-release.apk
