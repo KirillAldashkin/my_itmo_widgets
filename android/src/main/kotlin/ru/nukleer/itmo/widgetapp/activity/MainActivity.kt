@@ -73,7 +73,7 @@ class MainActivity : Activity() {
         binding.passwordEdit.isEnabled = false
         thread {
             val text = try {
-                (val name, val isu, val email) = client.getId()
+                (val name, val isu, val email) = client.idToken()
                 getString(R.string.check_logged_in, name, isu, email)
             } catch (e: Exception) {
                 e.toString()

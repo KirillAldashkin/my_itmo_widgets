@@ -21,7 +21,9 @@ import kotlinx.serialization.Serializable
 
 // not all fields
 @Serializable
+@Suppress("PropertyName")
 data class Endpoints(
     val login: String,
     val pass: String,
+    val schedule_personal: String,
 )

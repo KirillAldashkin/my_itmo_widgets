@@ -21,6 +21,7 @@ import ru.nukleer.itmo.widgetapp.client.Storage
 import ru.nukleer.itmo.widgetapp.oauth2.AccessTokenAbsolute
 import java.io.PrintStream
 import java.nio.charset.StandardCharsets
+import java.time.LocalDate
 import kotlin.time.Clock
 
 fun main() {
@@ -49,11 +50,23 @@ fun main() {
         Clock.System
     )
 
-    (val name, val isu, val email) = client.getId()
-    println(" Name: $name")
-    println("  ISU: $isu")
-    println("Email: $email")
+    (val name, val isu, val email) = client.idToken()
+    println("    Name: $name")
+    println("     ISU: $isu")
+    println("   Email: $email")
 
     val pass = client.pass()
-    println(" Pass: $pass")
+    println("    Pass: $pass")
+
+    val now = LocalDate.now()
+    val weekStart = now.minusDays(now.dayOfWeek.value.toLong() - 1)
+    val weekEnd = now.minusDays(7 - now.dayOfWeek.value.toLong())
+    val schedule = client.schedulePersonal(weekStart, weekEnd)
+
+    println("Schedule:")
+    @Suppress("LocalVariableName")
+    for((val day_number, val date, val lessons) in schedule.data) {
+        println("[$day_number] $date")
+        for(lesson in lessons) println("  * $lesson")
+    }
 }

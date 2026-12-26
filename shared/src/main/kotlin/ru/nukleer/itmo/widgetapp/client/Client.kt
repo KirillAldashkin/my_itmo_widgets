@@ -26,12 +26,14 @@ import ru.nukleer.itmo.widgetapp.client.model.Endpoints
 import ru.nukleer.itmo.widgetapp.client.model.IdTokenPayload
 import ru.nukleer.itmo.widgetapp.client.model.Pass
 import ru.nukleer.itmo.widgetapp.client.model.PassError
+import ru.nukleer.itmo.widgetapp.client.model.SchedulePersonal
 import ru.nukleer.itmo.widgetapp.jsonObject
 import ru.nukleer.itmo.widgetapp.oauth2.AccessTokenAbsolute
 import ru.nukleer.itmo.widgetapp.oauth2.InvalidToken
 import ru.nukleer.itmo.widgetapp.ensureOk
 import ru.nukleer.itmo.widgetapp.oauth2.AccessToken
 import ru.nukleer.itmo.widgetapp.send
+import java.time.LocalDate
 import kotlin.io.encoding.Base64
 import kotlin.time.Clock
 
@@ -44,32 +46,38 @@ class Client(
 
     private var endpoints: Endpoints? = null
 
-    fun pass(): String {
-        val endpoints = synchronized(this) { endpoints() }
-        return makeRequest {
-            val response = http.newCall(Request.Builder()
-                .url(endpoints.pass)
-                .header("Authorization", "Bearer ${it.access_token}")
-                .build()).send()
+    fun pass(): String = makeRequestJson<Pass> { pass }.response.qr_hex
 
-            return@makeRequest if(response.code in 200 until 300) {
-                Result.Ok(response.jsonObject<Pass>(json).response.qr_hex)
-            } else {
-                val error = response.jsonObject<PassError>(json)
-                when(error.error_code) {
-                    PassError.TOKEN_EXPIRED, PassError.TOKEN_INVALID -> Result.Error(InvalidToken)
-                    else -> throw Exception("Could not get pass: $error")
-                }
-            }
-        }
+    fun schedulePersonal(start: LocalDate, end: LocalDate): SchedulePersonal = makeRequestJson<SchedulePersonal> {
+        schedule_personal
+            .replaceFirst($$"$dateStart", "$start")
+            .replaceFirst($$"$dateEnd", "$end")
     }
 
-    fun getId(): IdTokenPayload = makeRequest {
+    fun idToken(): IdTokenPayload = makeRequest {
         val id = it.id_token
         val start = id.indexOf('.')
         val end = id.indexOf('.', start + 1)
         val decode = Base64.withPadding(Base64.PaddingOption.ABSENT).decode(id.subSequence(start + 1, end))
         return@makeRequest Result.Ok(json.decodeFromString<IdTokenPayload>(String(decode)))
+    }
+
+    private inline fun <reified T>makeRequestJson(crossinline url: Endpoints.() -> String): T = makeRequest {
+        val endpoints = synchronized(this) { endpoints() }
+        val response = http.newCall(Request.Builder()
+            .url(endpoints.url())
+            .header("Authorization", "Bearer ${it.access_token}")
+            .build()).send()
+
+        return@makeRequest if(response.code in 200 until 300) {
+            Result.Ok(response.jsonObject<T>(json))
+        } else {
+            val error = response.jsonObject<PassError>(json)
+            when(error.error_code) {
+                PassError.TOKEN_EXPIRED, PassError.TOKEN_INVALID -> Result.Error(InvalidToken)
+                else -> throw Exception("Could not get pass: $error")
+            }
+        }
     }
 
     private fun <T>makeRequest(request: Client.(AccessTokenAbsolute) -> Result<T, InvalidToken>): T {
