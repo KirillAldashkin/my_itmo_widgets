@@ -17,55 +17,11 @@
                   android:text="@string/licenses"
                   android:textSize="22sp">
         </TextView>
-        <ScrollView android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:layout_margin="8dp">
-            <LinearLayout android:layout_width="match_parent"
-                          android:layout_height="wrap_content"
-                          android:orientation="vertical"
-                          android:id="@+id/license_list">
-                <LinearLayout android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:orientation="vertical">
-                    <TextView android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:layout_margin="8dp"
-                              android:text="@string/app_name"
-                              android:textStyle="bold"
-                              android:textSize="16sp">
-                    </TextView>
-                    <TextView android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:text="@string/license_notice">
-                    </TextView>
-                    <Button android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:id="@+id/open_source"
-                            android:text="@string/open_source">
-                    </Button>
-                </LinearLayout>
-                <LinearLayout android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:orientation="vertical">
-                    <TextView android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:layout_margin="8dp"
-                              android:text="qrcode-kotlin"
-                              android:textStyle="bold"
-                              android:textSize="16sp">
-                    </TextView>
-                    <TextView android:layout_width="match_parent"
-                              android:layout_height="wrap_content"
-                              android:text="MIT License\n\nCopyright © 2021 Rafael Madureira Lins de Araújo\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.">
-                    </TextView>
-                    <Button android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:id="@+id/open_source_qrcode"
-                            android:text="@string/open_source">
-                    </Button>
-                </LinearLayout>
-            </LinearLayout>
-        </ScrollView>
+        <ExpandableListView android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:layout_margin="8dp"
+                            android:id="@+id/license_list">
+        </ExpandableListView>
     </LinearLayout>
 </FrameLayout>
