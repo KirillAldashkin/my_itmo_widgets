@@ -15,14 +15,13 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-package ru.nukleer.itmo.widgetapp.client
+package ru.nukleer.itmo.widgetapp.client.model
 
 import kotlinx.serialization.Serializable
 
-// not all fields
 @Serializable
-data class IdTokenPayload(
-    val name: String,
-    val isu: Int,
-    val email: String
-)
+@Suppress("PropertyName")
+internal data class Pass(val response: Response) {
+    @Serializable
+    data class Response(val qr_hex: String)
+}

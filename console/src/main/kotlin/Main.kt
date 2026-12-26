@@ -48,9 +48,12 @@ fun main() {
         }.build(),
         Clock.System
     )
-    val id = client.getId()
 
-    println(" Name: ${id.name}")
-    println("  ISU: ${id.isu}")
-    println("Email: ${id.email}")
+    (val name, val isu, val email) = client.getId()
+    println(" Name: $name")
+    println("  ISU: $isu")
+    println("Email: $email")
+
+    val pass = client.pass()
+    println(" Pass: $pass")
 }

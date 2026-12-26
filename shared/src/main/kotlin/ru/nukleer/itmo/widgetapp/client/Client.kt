@@ -22,6 +22,10 @@ import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import ru.nukleer.itmo.widgetapp.Result
+import ru.nukleer.itmo.widgetapp.client.model.Endpoints
+import ru.nukleer.itmo.widgetapp.client.model.IdTokenPayload
+import ru.nukleer.itmo.widgetapp.client.model.Pass
+import ru.nukleer.itmo.widgetapp.client.model.PassError
 import ru.nukleer.itmo.widgetapp.jsonObject
 import ru.nukleer.itmo.widgetapp.oauth2.AccessTokenAbsolute
 import ru.nukleer.itmo.widgetapp.oauth2.InvalidToken
@@ -39,6 +43,26 @@ class Client(
     private val json = Json { ignoreUnknownKeys = true }
 
     private var endpoints: Endpoints? = null
+
+    fun pass(): String {
+        val endpoints = synchronized(this) { endpoints() }
+        return makeRequest {
+            val response = http.newCall(Request.Builder()
+                .url(endpoints.pass)
+                .header("Authorization", "Bearer ${it.access_token}")
+                .build()).send()
+
+            return@makeRequest if(response.code in 200 until 300) {
+                Result.Ok(response.jsonObject<Pass>(json).response.qr_hex)
+            } else {
+                val error = response.jsonObject<PassError>(json)
+                when(error.error_code) {
+                    PassError.TOKEN_EXPIRED, PassError.TOKEN_INVALID -> Result.Error(InvalidToken)
+                    else -> throw Exception("Could not get pass: $error")
+                }
+            }
+        }
+    }
 
     fun getId(): IdTokenPayload = makeRequest {
         val id = it.id_token
