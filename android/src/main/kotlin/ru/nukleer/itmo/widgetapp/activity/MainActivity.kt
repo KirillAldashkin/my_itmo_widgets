@@ -54,6 +54,9 @@ class MainActivity : Activity() {
         binding.settingsButton.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
+        binding.aboutProgramButton.setOnClickListener {
+            startActivity(Intent(this, AboutActivity::class.java))
+        }
         binding.loginButton.setOnClickListener {
             dataStorage.token = null
             binding.loginStatus.text = ""

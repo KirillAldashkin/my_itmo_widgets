@@ -10,4 +10,8 @@
     <string name="app_password">App password</string>
     <string name="edit_settings">Edit settings</string>
     <string name="check_logged_in">Logged in\nName: %1$s\nISU: %2$d\nEmail: %3$s</string>
+    <string name="about_program">About</string>
+    <string name="about_program_sub">Version %1$s</string>
+    <string name="open_repository">Source code repository</string>
+    <string name="open_license">Distributed under GNU GPL-3</string>
 </resources>

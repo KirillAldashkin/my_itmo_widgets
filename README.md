@@ -7,4 +7,4 @@
 4. Добавьте виджеты на главный экран
 
 ## Лицензия
-Распространяется на условиях [GNU GENERAL PUBLIC LICENSE Version 3](LICENSE.txt).
+Распространяется на условиях [GNU GPL-3](LICENSE.txt).
