@@ -21,13 +21,12 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import kotlinx.serialization.json.Json
-import okhttp3.OkHttpClient
-import ru.nukleer.itmo.widgetapp.BuildConfig
 import ru.nukleer.itmo.widgetapp.DataStorage
 import ru.nukleer.itmo.widgetapp.R
 import ru.nukleer.itmo.widgetapp.TextWatcherAfter
 import ru.nukleer.itmo.widgetapp.client.Client
 import ru.nukleer.itmo.widgetapp.databinding.MainActivityBinding
+import ru.nukleer.itmo.widgetapp.newHttpClient
 import kotlin.concurrent.thread
 import kotlin.time.Clock
 
@@ -43,13 +42,7 @@ class MainActivity : Activity() {
 
         val json = Json {}
         dataStorage = DataStorage(json, this)
-        val http = OkHttpClient.Builder().addInterceptor {
-            val request = it.request().newBuilder()
-                .header("User-Agent", "my_itmo_widgets/${BuildConfig.VERSION_NAME} (Android; https://github.com/KirillAldashkin/my_itmo_widgets)")
-                .build()
-            return@addInterceptor it.proceed(request)
-        }.build()
-        client = Client(dataStorage, http, Clock.System)
+        client = Client(dataStorage, newHttpClient(), Clock.System)
 
         binding.settingsButton.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
