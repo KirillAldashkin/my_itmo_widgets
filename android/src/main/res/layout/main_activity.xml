@@ -13,30 +13,36 @@
                         android:padding="8dp">
             <LinearLayout android:id="@+id/login_form"
                           android:orientation="vertical"
+                          android:layout_margin="4dp"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:layout_centerInParent="true">
                 <TextView android:labelFor="@id/username_edit"
                           android:text="@string/username"
+                          android:layout_margin="4dp"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content">
                 </TextView>
                 <EditText android:id="@+id/username_edit"
+                          android:layout_margin="4dp"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:inputType="text">
                 </EditText>
                 <TextView android:labelFor="@id/password_edit"
                           android:text="@string/password"
+                          android:layout_margin="4dp"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content">
                 </TextView>
                 <EditText android:id="@+id/password_edit"
+                          android:layout_margin="4dp"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:inputType="textPassword">
                 </EditText>
                 <Button android:id="@+id/login_button"
+                        android:layout_margin="4dp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/login">
@@ -45,6 +51,7 @@
             <TextView android:id="@+id/login_status"
                       android:layout_width="match_parent"
                       android:layout_height="wrap_content"
+                      android:layout_marginHorizontal="8dp"
                       android:layout_below="@id/login_form">
             </TextView>
         </RelativeLayout>

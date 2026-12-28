@@ -3,14 +3,18 @@
               android:orientation="vertical"
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
-              android:padding="4dp">
+              android:paddingStart="?android:attr/expandableListPreferredChildPaddingLeft"
+              android:paddingEnd="?android:attr/listPreferredItemPaddingEnd">
     <TextView android:layout_width="match_parent"
               android:layout_height="wrap_content"
+              android:layout_marginHorizontal="8dp"
               android:id="@+id/license_notice">
     </TextView>
     <Button android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_margin="8dp"
             android:id="@+id/open_source"
+            style="?android:attr/borderlessButtonStyle"
             android:text="@string/open_source">
     </Button>
 </LinearLayout>

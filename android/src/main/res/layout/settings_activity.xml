@@ -17,30 +17,36 @@
                           android:layout_gravity="center">
                 <TextView android:labelFor="@id/endpoints_uri_edit"
                           android:text="@string/endpoints_uri"
+                          android:layout_margin="4dp"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content">
                 </TextView>
                 <EditText android:id="@+id/endpoints_uri_edit"
+                          android:layout_margin="4dp"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:inputType="textUri">
                 </EditText>
                 <TextView android:labelFor="@id/app_username_edit"
                           android:text="@string/app_username"
+                          android:layout_margin="4dp"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content">
                 </TextView>
                 <EditText android:id="@+id/app_username_edit"
+                          android:layout_margin="4dp"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:inputType="text">
                 </EditText>
                 <TextView android:labelFor="@id/app_password_edit"
                           android:text="@string/app_password"
+                          android:layout_margin="4dp"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content">
                 </TextView>
                 <EditText android:id="@+id/app_password_edit"
+                          android:layout_margin="4dp"
                           android:layout_width="match_parent"
                           android:layout_height="wrap_content"
                           android:inputType="textPassword">
@@ -48,6 +54,7 @@
             </LinearLayout>
         </FrameLayout>
         <CheckBox android:id="@+id/edit_settings"
+                  android:layout_margin="4dp"
                   android:layout_width="match_parent"
                   android:layout_height="wrap_content"
                   android:layout_gravity="bottom"

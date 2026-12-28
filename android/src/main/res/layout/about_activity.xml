@@ -1,27 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
              android:layout_width="match_parent"
              android:layout_height="match_parent"
-             android:fitsSystemWindows="true">
-    <LinearLayout android:layout_width="match_parent"
-                  android:layout_height="match_parent"
-                  android:layout_margin="8dp"
-                  android:orientation="vertical">
-        <TextView android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:id="@+id/about_program">
-        </TextView>
-        <TextView android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:layout_gravity="center"
-                  android:text="@string/licenses"
-                  android:textSize="22sp">
-        </TextView>
-        <ExpandableListView android:layout_width="match_parent"
-                            android:layout_height="0dp"
-                            android:layout_weight="1"
-                            android:layout_margin="8dp"
-                            android:id="@+id/license_list">
-        </ExpandableListView>
-    </LinearLayout>
-</FrameLayout>
+             android:fitsSystemWindows="true"
+             android:orientation="vertical">
+    <TextView android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_margin="8dp"
+              android:id="@+id/about_program">
+    </TextView>
+    <TextView android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_gravity="center"
+              android:layout_margin="8dp"
+              android:text="@string/licenses"
+              android:textSize="22sp">
+    </TextView>
+    <ExpandableListView android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:id="@+id/license_list">
+    </ExpandableListView>
+</LinearLayout>
