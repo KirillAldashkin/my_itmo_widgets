@@ -25,5 +25,14 @@
             <meta-data android:name="android.appwidget.provider"
                        android:resource="@xml/qr_pass_widget" />
         </receiver>
+        <receiver android:name=".widget.SchedulePersonalWidget"
+                  android:exported="true"
+                  android:label="@string/schedule_personal_widget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                       android:resource="@xml/schedule_personal_widget" />
+        </receiver>
     </application>
 </manifest>

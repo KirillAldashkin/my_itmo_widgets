@@ -15,4 +15,5 @@
     <string name="open_source">Исходный код</string>
     <string name="qr_pass_widget">QR пропуск</string>
     <string name="licenses">Лицензии</string>
+    <string name="schedule_personal_widget">Расписание (личное)</string>
 </resources>
