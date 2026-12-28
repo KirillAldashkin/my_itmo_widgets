@@ -65,9 +65,8 @@ fun main() {
     val schedule = client.schedulePersonal(weekStart.toDate(), weekEnd.toDate())
 
     println("Schedule:")
-    @Suppress("LocalVariableName")
-    for((val day_number, val date, val lessons) in schedule.data) {
-        println("[$day_number] $date")
+    for((val date, val lessons) in schedule.data) {
+        println("* $date")
         for(lesson in lessons) println("  * $lesson")
     }
 }

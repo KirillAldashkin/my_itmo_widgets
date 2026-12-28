@@ -27,7 +27,6 @@ import ru.nukleer.itmo.widgetapp.IntEnumSerializer
 data class SchedulePersonal(val data: List<Day>) {
     @Serializable
     data class Day(
-        val day_number: Int,
         val date: String,
         val lessons: List<Lesson>
     )
@@ -37,7 +36,6 @@ data class SchedulePersonal(val data: List<Day>) {
         val subject: String,
         val time_start: String,
         val time_end: String,
-        val teacher_name: String,
         val room: String?,
         val building: String?,
         val work_type_id: WorkTypeId,

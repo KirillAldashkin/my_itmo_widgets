@@ -16,4 +16,13 @@
     <string name="qr_pass_widget">QR пропуск</string>
     <string name="licenses">Лицензии</string>
     <string name="schedule_personal_widget">Расписание (личное)</string>
+    <string name="worktype_lecture">Лекция</string>
+    <string name="worktype_lab_work">Лабораторная</string>
+    <string name="worktype_practice">Практика</string>
+    <string name="worktype_exam">Экзамен</string>
+    <string name="worktype_test">Зачёт</string>
+    <string name="worktype_diff_test">Диф зачёт</string>
+    <string name="worktype_exam_consultation">Консультация</string>
+    <string name="worktype_sport">Спорт</string>
+    <string name="schedule_personal_place">ауд. %1$s\n%2$s</string>
 </resources>

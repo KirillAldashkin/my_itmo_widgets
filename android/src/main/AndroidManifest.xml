@@ -25,6 +25,9 @@
             <meta-data android:name="android.appwidget.provider"
                        android:resource="@xml/qr_pass_widget" />
         </receiver>
+        <service android:name=".widget.SchedulePersonalService"
+                 android:permission="android.permission.BIND_REMOTEVIEWS"
+                 android:exported="false" />
         <receiver android:name=".widget.SchedulePersonalWidget"
                   android:exported="true"
                   android:label="@string/schedule_personal_widget">

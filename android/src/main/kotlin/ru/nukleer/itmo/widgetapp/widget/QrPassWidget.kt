@@ -36,6 +36,8 @@ import ru.nukleer.itmo.widgetapp.newHttpClient
 import kotlin.concurrent.thread
 import kotlin.time.Clock
 
+private const val REQUEST_CODE_UPDATE: Int = 123
+
 class QrPassWidget: AppWidgetProvider() {
     private var client: Client? = null
 
@@ -50,12 +52,14 @@ class QrPassWidget: AppWidgetProvider() {
         }
 
         thread {
-            Log.i(QrPassWidget::class.simpleName, "Updating widgets ${ids.contentToString()}")
+            Log.i(QrPassWidget::class.simpleName, "Updating QR pass")
             val image = try {
                 qr(client.pass()).render().nativeImage() as Bitmap
-            } catch(_: Exception) {
+            } catch(e: Exception) {
+                Log.e(QrPassWidget::class.simpleName, "Failed to fetch", e)
                 null
             }
+            Log.i(QrPassWidget::class.simpleName, "QR pass updated")
 
             val update = Intent(context, QrPassWidget::class.java).apply {
                 action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
@@ -67,20 +71,17 @@ class QrPassWidget: AppWidgetProvider() {
                 PendingIntent.FLAG_UPDATE_CURRENT
             }
 
-            for(id in ids) {
-                val views = RemoteViews(context.packageName, R.layout.qr_pass_widget)
+            val views = RemoteViews(context.packageName, R.layout.qr_pass_widget)
 
-                val pending = PendingIntent.getBroadcast(context, id, update, flags)
-                views.setOnClickPendingIntent(R.id.qr_pass_view, pending)
-
-                if(image != null) {
-                    views.setImageViewBitmap(R.id.qr_pass_view, image)
-                } else {
-                    views.setImageViewResource(R.id.qr_pass_view, R.drawable.sync_error)
-                }
-
-                manager.updateAppWidget(id, views)
+            if(image != null) {
+                views.setImageViewBitmap(R.id.qr_pass_view, image)
+            } else {
+                views.setImageViewResource(R.id.qr_pass_view, R.drawable.sync_error)
             }
+
+            val pending = PendingIntent.getBroadcast(context, REQUEST_CODE_UPDATE, update, flags)
+            views.setOnClickPendingIntent(R.id.qr_pass_view, pending)
+            manager.updateAppWidget(ids, views)
         }
     }
 }
