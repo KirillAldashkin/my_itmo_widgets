@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
                     android:updatePeriodMillis="1800000"
-                    android:initialLayout="@layout/qr_pass_widget"
                     android:resizeMode="horizontal|vertical"
                     android:previewImage="@drawable/qrpass_preview"
                     android:targetCellWidth="2"
