@@ -16,7 +16,7 @@
         <activity android:name=".activity.AboutActivity"
                   android:label="@string/about_program">
         </activity>
-        <receiver android:name=".qrpass.QrPassWidget"
+        <receiver android:name=".widget.QrPassWidget"
                   android:exported="true"
                   android:label="@string/qr_pass_widget">
             <intent-filter>
