@@ -25,4 +25,5 @@
     <string name="worktype_exam_consultation">Consultation</string>
     <string name="worktype_sport">Sport</string>
     <string name="schedule_personal_place">room %1$s\n%2$s</string>
+    <string name="schedule_personal_empty">No lessons today</string>
 </resources>

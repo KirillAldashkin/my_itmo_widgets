@@ -25,4 +25,5 @@
     <string name="worktype_exam_consultation">Консультация</string>
     <string name="worktype_sport">Спорт</string>
     <string name="schedule_personal_place">ауд. %1$s\n%2$s</string>
+    <string name="schedule_personal_empty">Сегодня нет пар</string>
 </resources>

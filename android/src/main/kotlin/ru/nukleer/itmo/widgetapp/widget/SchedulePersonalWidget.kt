@@ -44,6 +44,7 @@ class SchedulePersonalWidget: AppWidgetProvider() {
 
         val views = RemoteViews(context.packageName, R.layout.schedule_personal_widget)
         views.setRemoteAdapter(R.id.widget_personal_list, intent)
+        views.setEmptyView(R.id.widget_personal_list, R.id.schedule_personal_empty)
         manager.updateAppWidget(ids, views)
         manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_personal_list)
     }

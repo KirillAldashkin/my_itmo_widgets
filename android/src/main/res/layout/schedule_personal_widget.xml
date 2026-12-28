@@ -9,4 +9,11 @@
               android:dividerHeight="0.33dp"
               android:divider="@color/widget_foreground">
     </ListView>
+    <TextView android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:layout_gravity="center"
+              android:id="@+id/schedule_personal_empty"
+              android:text="@string/schedule_personal_empty"
+              android:textColor="@color/widget_foreground_sub">
+    </TextView>
 </FrameLayout>
