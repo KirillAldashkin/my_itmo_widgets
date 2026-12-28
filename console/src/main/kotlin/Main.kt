@@ -16,6 +16,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 import okhttp3.OkHttpClient
+import ru.nukleer.itmo.widgetapp.Date
 import ru.nukleer.itmo.widgetapp.client.Client
 import ru.nukleer.itmo.widgetapp.client.Storage
 import ru.nukleer.itmo.widgetapp.oauth2.AccessTokenAbsolute
@@ -60,8 +61,8 @@ fun main() {
 
     val now = LocalDate.now()
     val weekStart = now.minusDays(now.dayOfWeek.value.toLong() - 1)
-    val weekEnd = now.minusDays(7 - now.dayOfWeek.value.toLong())
-    val schedule = client.schedulePersonal(weekStart, weekEnd)
+    val weekEnd = now.plusDays(7 - now.dayOfWeek.value.toLong())
+    val schedule = client.schedulePersonal(weekStart.toDate(), weekEnd.toDate())
 
     println("Schedule:")
     @Suppress("LocalVariableName")
@@ -70,3 +71,5 @@ fun main() {
         for(lesson in lessons) println("  * $lesson")
     }
 }
+
+fun LocalDate.toDate(): Date = Date(year.toShort(), monthValue.toByte(), dayOfMonth.toByte())

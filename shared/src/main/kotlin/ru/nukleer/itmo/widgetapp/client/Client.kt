@@ -21,6 +21,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import ru.nukleer.itmo.widgetapp.Date
 import ru.nukleer.itmo.widgetapp.Result
 import ru.nukleer.itmo.widgetapp.client.model.Endpoints
 import ru.nukleer.itmo.widgetapp.client.model.IdTokenPayload
@@ -33,7 +34,6 @@ import ru.nukleer.itmo.widgetapp.oauth2.InvalidToken
 import ru.nukleer.itmo.widgetapp.ensureOk
 import ru.nukleer.itmo.widgetapp.oauth2.AccessToken
 import ru.nukleer.itmo.widgetapp.send
-import java.time.LocalDate
 import kotlin.io.encoding.Base64
 import kotlin.time.Clock
 
@@ -48,10 +48,10 @@ class Client(
 
     fun pass(): String = makeRequestJson<Pass> { pass }.response.qr_hex
 
-    fun schedulePersonal(start: LocalDate, end: LocalDate): SchedulePersonal = makeRequestJson<SchedulePersonal> {
+    fun schedulePersonal(start: Date, end: Date): SchedulePersonal = makeRequestJson<SchedulePersonal> {
         schedule_personal
-            .replaceFirst($$"$dateStart", "$start")
-            .replaceFirst($$"$dateEnd", "$end")
+            .replaceFirst($$"$dateStart", start.format())
+            .replaceFirst($$"$dateEnd", end.format())
     }
 
     fun idToken(): IdTokenPayload = makeRequest {
@@ -150,3 +150,5 @@ class Client(
         return endpoints
     }
 }
+
+private fun Date.format(): String = "$year-${month.toString().padStart(2, '0')}-${day.toString().padStart(2, '0')}"
